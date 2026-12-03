@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="Controller.HelloController"
+      spacing="12" prefWidth="1220" prefHeight="700" style="-fx-font-size: 13px;">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="Jardín Infantil Solcitos — Registro de matrículas"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <ScrollPane fitToWidth="true" prefWidth="360" minWidth="360"
+                    hbarPolicy="NEVER" style="-fx-background-color: transparent;">
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="2" right="10" bottom="6" left="2"/>
+                </padding>
+
+                <Label text="Datos generales del alumno" style="-fx-font-weight: bold;"/>
+                <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="115"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Nivel" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbNivel" promptText="Seleccione" maxWidth="Infinity"
+                              GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Código" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtCodigo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Nombre" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtNombre" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Apellido" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtApellido" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="Edad (0 a 6)" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtEdad" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                    <Label text="Género" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbGenero" promptText="Seleccione" maxWidth="Infinity"
+                              GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                    <Label text="Estado" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbEstado" maxWidth="Infinity"
+                              GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                    <Label text="Apoderado" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbApoderado" promptText="Seleccione" maxWidth="Infinity"
+                              GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Separator/>
+                <Label text="Datos de Sala Cuna"/>
+                <CheckBox fx:id="chkLactancia" text="Lactancia"/>
+                <CheckBox fx:id="chkComidaSolida" text="Comida sólida"/>
+
+                <Separator/>
+                <Label text="Datos de Nivel Medio"/>
+                <CheckBox fx:id="chkPanial" text="Usa pañal"/>
+                <CheckBox fx:id="chkSiesta" text="Hace siesta"/>
+
+                <Separator/>
+                <Label text="Datos de Nivel Transición"/>
+                <CheckBox fx:id="chkControlEsfinter" text="Control de esfínter"/>
+                <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="115"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Cant. reflejos" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtCantidadReflejo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Separator/>
+                <HBox spacing="8">
+                    <Button fx:id="btnRegistrarAlumno" text="Registrar" defaultButton="true"
+                            prefWidth="130" onAction="#onRegistrarAlumno"/>
+                    <Button fx:id="btnCancelarAlumno" text="Cancelar edición"
+                            onAction="#onCancelarAlumno"/>
+                </HBox>
+
+                <Separator/>
+                <Label text="Datos del apoderado" style="-fx-font-weight: bold;"/>
+                <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="115"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Nombre" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtNombreApoderado" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <HBox spacing="8">
+                    <Button fx:id="btnRegistrarApoderado" text="Registrar"
+                            prefWidth="130" onAction="#onRegistrarApoderado"/>
+                    <Button fx:id="btnCancelarApoderado" text="Cancelar edición"
+                            onAction="#onCancelarApoderado"/>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="Alumnos registrados" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="tablaAlumnos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="80"/>
+                    <TableColumn fx:id="colNivel" text="Nivel" prefWidth="115"/>
+                    <TableColumn fx:id="colNombreCompleto" text="Alumno" prefWidth="150"/>
+                    <TableColumn fx:id="colEdad" text="Edad" prefWidth="52"/>
+                    <TableColumn fx:id="colGenero" text="Género" prefWidth="85"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="105"/>
+                    <TableColumn fx:id="colApoderado" text="Apoderado" prefWidth="135"/>
+                    <TableColumn fx:id="colDetalle" text="Detalle del nivel" prefWidth="210"/>
+                </columns>
+            </TableView>
+            <HBox spacing="8">
+                <Button text="Editar" onAction="#onEditarAlumno"/>
+                <Button text="Eliminar" onAction="#onEliminarAlumno"/>
+            </HBox>
+
+            <Separator/>
+            <Label text="Apoderados registrados" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="tablaApoderados" prefHeight="170" minHeight="140">
+                <columns>
+                    <TableColumn fx:id="colIdApoderado" text="ID" prefWidth="70"/>
+                    <TableColumn fx:id="colNombreApoderado" text="Nombre del apoderado" prefWidth="350"/>
+                </columns>
+            </TableView>
+            <HBox spacing="8">
+                <Button text="Editar" onAction="#onEditarApoderado"/>
+                <Button text="Eliminar" onAction="#onEliminarApoderado"/>
+            </HBox>
+        </VBox>
+
+    </HBox>
+
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+</VBox>
